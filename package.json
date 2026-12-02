@@ -1,0 +1,40 @@
+{
+  "name": "@postyard-mail/paperclip-plugin",
+  "version": "0.1.0",
+  "description": "Postyard connector for Paperclip: agents read mail and write drafts a person reviews.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Postyard",
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/paperclip-plugin/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/paperclip-plugin.git"
+  },
+  "keywords": ["paperclip", "plugin", "connector", "email"],
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "paperclipPlugin": {
+    "manifest": "./dist/manifest.js",
+    "worker": "./dist/worker.js"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/*.test.ts",
+    "prepack": "npm run build",
+    "prepublishOnly": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json README.md"
+  },
+  "devDependencies": {
+    "@paperclipai/plugin-sdk": "2026.1130.0-canary.870500",
+    "@paperclipai/shared": "2026.1130.0-canary.870500",
+    "@types/node": "24.10.1",
+    "esbuild": "0.27.3",
+    "typescript": "7.0.2"
+  }
+}
